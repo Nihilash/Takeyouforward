@@ -1,127 +1,249 @@
 .container {
   display: flex;
   flex-direction: column;
-  width: 100%;
   height: 100%;
 }
 
 .header {
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between;
   align-items: center;
-  margin-bottom: 2.5rem;
+  margin-bottom: 2rem;
+}
+
+.viewToggles {
+  display: flex;
+  gap: 0.5rem;
+  background: var(--bg-primary);
+  padding: 0.25rem;
+  border-radius: 9999px;
+  border: 1px solid var(--border-color);
+}
+
+.toggleBtn {
+  background: transparent;
+  border: none;
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 0.4rem 1rem;
+  border-radius: 9999px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.toggleBtn:hover {
+  color: var(--text-primary);
+}
+
+.activeToggle {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-sm);
 }
 
 .navigation {
   display: flex;
   align-items: center;
   gap: 1.5rem;
-  background-color: var(--bg-primary);
-  padding: 0.5rem 1.5rem;
-  border-radius: 9999px;
+}
+
+.navButton {
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1.2rem;
+  color: var(--text-primary);
+  transition: all 0.2s ease;
   box-shadow: var(--shadow-sm);
 }
 
+.navButton:hover {
+  background: var(--accent-color);
+  color: white;
+  border-color: var(--accent-color);
+  transform: scale(1.05);
+}
+
 .currentMonthDisplay {
-  font-size: 1.125rem;
+  font-size: 1.25rem;
   font-weight: 600;
   min-width: 150px;
   text-align: center;
 }
 
-.navButton {
-  background: none;
-  border: none;
-  cursor: pointer;
-  font-size: 1.25rem;
-  color: var(--text-primary);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  transition: all 0.2s ease;
+.sliderWrapper {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  height: 100%;
 }
 
-.navButton:hover {
-  background-color: var(--border-color);
+.gridContainer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
 }
 
 .grid {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
-  gap: 0.5rem;
+  gap: 8px;
   width: 100%;
-  flex: 1;
+  height: 100%;
 }
 
 .dayOfWeek {
   text-align: center;
   font-weight: 500;
-  font-size: 0.875rem;
   color: var(--text-secondary);
-  padding-bottom: 1rem;
+  font-size: 0.85rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
+  padding-bottom: 0.5rem;
+  height: 30px;
 }
 
 .emptyDay {
-  min-height: 60px;
+  background-color: transparent;
 }
 
 .day {
-  position: relative;
-  min-height: 60px;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  border-radius: 12px;
-  font-weight: 500;
-  transition: all 0.2s ease;
-  border: 2px solid transparent;
+  transition: all 0.15s ease;
+  position: relative;
+  font-family: inherit;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.02);
 }
 
-.dayNumber {
-  z-index: 2;
-  font-size: 1.125rem;
-}
-
-.day:hover {
-  border-color: var(--accent-color);
+.day:hover, .day:focus {
+  border-color: var(--text-secondary);
+  box-shadow: var(--shadow-sm);
+  outline: none;
   background-color: var(--bg-primary);
 }
 
+.dayNumber {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  z-index: 2;
+  text-shadow: 0px 1px 2px rgba(255,255,255,0.5); /* Boost contrast */
+}
+
+@media (prefers-color-scheme: dark) {
+  .dayNumber {
+    text-shadow: 0px 1px 3px rgba(0,0,0,0.8);
+  }
+}
+
 .selectedDay {
-  background-color: var(--date-selected-bg);
-  color: var(--date-selected-text);
+  background-color: var(--accent-color) !important;
+  color: white !important;
+  border-color: var(--accent-color) !important;
   box-shadow: var(--shadow-md);
   transform: scale(1.05);
   z-index: 10;
 }
 
-.selectedDay:hover {
-  background-color: var(--date-selected-bg);
-  border-color: transparent;
+.selectedDay .dayNumber {
+  color: white;
+  text-shadow: none;
 }
 
 .inRangeDay {
   background-color: var(--date-in-range-bg);
+  border-color: transparent;
   color: var(--date-in-range-text);
-  border-radius: 4px;
+  border-radius: 6px; 
 }
 
-.inRangeDay:hover {
-  background-color: var(--date-in-range-bg);
-  border-color: var(--accent-color);
+.holidayDay {
+  border-color: rgba(var(--accent-color), 0.3);
 }
 
-@media (max-width: 768px) {
-  .day {
-    min-height: 48px;
-  }
+.holidayHint {
+  position: absolute;
+  bottom: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  width: 90%;
+}
+
+.holidayDot {
+  width: 4px;
+  height: 4px;
+  background-color: var(--accent-color);
+  border-radius: 50%;
+}
+
+.holidayName {
+  font-size: 0.6rem;
+  font-weight: 500;
+  color: var(--accent-color);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+}
+
+.selectedDay .holidayName {
+  color: white;
+}
+
+.selectedDay .holidayDot {
+  background-color: white;
+}
+
+@media (max-width: 900px) {
   .header {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .viewToggles {
+    width: 100%;
     justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .navigation {
+    width: 100%;
+    justify-content: space-between;
+  }
+  
+  .sliderWrapper {
+    min-height: 450px; /* Ensure space for absolute grids */
+  }
+
+  .grid {
+    gap: 4px; /* Reduce gap on small screens */
+  }
+
+  .dayNumber {
+    font-size: 0.95rem; /* Slightly smaller */
+  }
+
+  .holidayName {
+    display: none; /* Only show dots on mobile grid to save space */
   }
 }
